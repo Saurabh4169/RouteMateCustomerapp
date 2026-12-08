@@ -23,6 +23,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { LiveMap } from '../components/LiveMap';
+import { HomePromoFooter } from '../components/HomePromoFooter';
 import {
   SERVICE_MODES,
   NEAREST_PICKUP_HUBS,
@@ -45,6 +46,7 @@ export function HomeScreen({
   parentPhone,
   onConfirmBooking,
   onGoToPasses,
+  onOpenCorporateService,
 }) {
   // 4-step Uber-style flow: 'home' | 'plan' | 'choose' | 'confirm_spot'
   const [step, setStep] = useState('home');
@@ -879,7 +881,7 @@ export function HomeScreen({
   // STEP 0: MODERN PREMIUM HOME SCREEN (Screenshot 1 Style)
   // ==========================================================
   return (
-    <div style={{ background: '#ffffff', minHeight: '100%', paddingBottom: 20 }}>
+    <div style={{ background: '#ffffff', minHeight: '100%' }}>
       {/* Top Dark Premium Promo Banner (like Screenshot 1) */}
       <div
         style={{
@@ -1088,16 +1090,16 @@ export function HomeScreen({
           </button>
         </div>
 
-        {/* Recent / Quick Destinations (Clicking opens Choose a trip directly) */}
+        {/* Recent / Quick Destinations (Spacious: top 2) */}
         <div
           style={{
             border: '1px solid #e2e8f0',
             borderRadius: 16,
             overflow: 'hidden',
-            marginBottom: 14,
+            marginBottom: 16,
           }}
         >
-          {DESTINATION_SUGGESTIONS.slice(0, 3).map((dest, idx) => (
+          {DESTINATION_SUGGESTIONS.slice(0, 2).map((dest, idx) => (
             <button
               key={dest.id}
               type="button"
@@ -1105,7 +1107,7 @@ export function HomeScreen({
               style={{
                 width: '100%',
                 border: 'none',
-                borderBottom: idx < 2 ? '1px solid #f1f5f9' : 'none',
+                borderBottom: idx < 1 ? '1px solid #f1f5f9' : 'none',
                 background: '#ffffff',
                 padding: '11px 12px',
                 display: 'flex',
@@ -1153,139 +1155,11 @@ export function HomeScreen({
           ))}
         </div>
 
-        {/* Service-Specific Highlights (Car, Auto, Van — NO Bike!) */}
-        <div style={{ marginBottom: 14 }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              marginBottom: 8,
-            }}
-          >
-            <h2 style={{ fontSize: 14.5, fontWeight: 800, color: '#0f172a' }}>
-              Available Rides • {activeService.label}
-            </h2>
-            <span style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>
-              Car • Auto • Van
-            </span>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
-            {vehicles.slice(0, 3).map((v) => (
-              <button
-                key={v.id}
-                type="button"
-                onClick={() => {
-                  setSelectedVehicleId(v.id);
-                  setStep('plan');
-                }}
-                style={{
-                  border: '1px solid #e2e8f0',
-                  background: '#f8fafc',
-                  borderRadius: 14,
-                  padding: '10px 8px',
-                  textAlign: 'center',
-                  cursor: 'pointer',
-                }}
-              >
-                <div style={{ fontSize: 26, marginBottom: 4 }}>{v.emoji}</div>
-                <div style={{ fontSize: 11.5, fontWeight: 800, color: '#0f172a' }}>{v.type}</div>
-                <div style={{ fontSize: 10, color: '#64748b', marginTop: 1 }}>{v.etaMins} min</div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Mode Info Banner (500m Office Hub OR School Van CCTV & Parent SMS) */}
-        {serviceMode === 'office' ? (
-          <div
-            style={{
-              background: '#eff6ff',
-              border: '1px solid #bfdbfe',
-              borderRadius: 14,
-              padding: '10px 12px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-              <Footprints size={18} color="#1d4ed8" />
-              <div>
-                <div style={{ fontSize: 12, fontWeight: 800, color: '#1e3a8a' }}>
-                  Nearest 500m Pickup: {nearestHub.name}
-                </div>
-                <div style={{ fontSize: 10.5, color: '#1e40af' }}>
-                  {nearestHub.distanceMeters}m away • {nearestHub.walkMinutes} min walk
-                </div>
-              </div>
-            </div>
-            <Sparkles size={16} color="#1d4ed8" />
-          </div>
-        ) : serviceMode === 'school' ? (
-          <div
-            style={{
-              background: '#fffbeb',
-              border: '1px solid #fde68a',
-              borderRadius: 14,
-              padding: '10px 12px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-              <ShieldCheck size={18} color="#d97706" />
-              <div>
-                <div style={{ fontSize: 12, fontWeight: 800, color: '#92400e' }}>
-                  School Van Safety: Live CCTV & Parent SMS
-                </div>
-                <div style={{ fontSize: 10.5, color: '#b45309' }}>
-                  Doorstep pickup • OTP on boarding • {parentPhone}
-                </div>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={onToggleParentAlerts}
-              style={{
-                border: 'none',
-                borderRadius: 999,
-                padding: '4px 9px',
-                fontSize: 10,
-                fontWeight: 800,
-                background: parentAlertsEnabled ? '#16a34a' : '#94a3b8',
-                color: '#ffffff',
-                cursor: 'pointer',
-              }}
-            >
-              {parentAlertsEnabled ? 'ON' : 'OFF'}
-            </button>
-          </div>
-        ) : (
-          <div
-            style={{
-              background: '#ecfdf5',
-              border: '1px solid #a7f3d0',
-              borderRadius: 14,
-              padding: '10px 12px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 9,
-            }}
-          >
-            <ShieldCheck size={18} color="#059669" />
-            <div>
-              <div style={{ fontSize: 12, fontWeight: 800, color: '#065f46' }}>
-                Verified Chauffeurs for Your Own Car
-              </div>
-              <div style={{ fontSize: 10.5, color: '#047857' }}>
-                1 Day, 7 Days, 1 Month & 3 Months plans available
-              </div>
-            </div>
-          </div>
-        )}
+        {/* AI Corporate Cab Poster & #goRouteMate Footer */}
+        <HomePromoFooter
+          onOpenCorporateService={onOpenCorporateService}
+          onViewPasses={onGoToPasses}
+        />
       </div>
     </div>
   );

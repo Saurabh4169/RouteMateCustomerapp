@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PhoneFrame } from './components/PhoneFrame';
 import { BookingModal } from './components/BookingModal';
+import { CorporateServiceModal } from './components/CorporateServiceModal';
 import { HomeScreen } from './screens/HomeScreen';
 import { PassesScreen } from './screens/PassesScreen';
 import { TransportScreen } from './screens/TransportScreen';
@@ -24,6 +25,7 @@ export function App() {
   const [passes, setPasses] = useState(INITIAL_PASSES);
   const [bookings, setBookings] = useState(INITIAL_BOOKINGS);
   const [activeBookingModal, setActiveBookingModal] = useState(null);
+  const [showCorporateModal, setShowCorporateModal] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
 
   const showToast = (msg) => {
@@ -129,9 +131,8 @@ export function App() {
     <PhoneFrame
       activeTab={activeTab}
       onTabChange={setActiveTab}
-      serviceMode={serviceMode}
-      statusBarTheme={activeTab === 'home' ? 'colored' : 'light'}
       activePassCount={passes.length}
+      parentPhone={parentPhone}
     >
       {/* Toast Notification */}
       {toastMsg && (
@@ -171,6 +172,7 @@ export function App() {
           walletBalance={walletBalance}
           onConfirmBooking={handleConfirmBooking}
           onGoToPasses={() => setActiveTab('passes')}
+          onOpenCorporateService={() => setShowCorporateModal(true)}
         />
       )}
 
@@ -203,6 +205,11 @@ export function App() {
       <BookingModal
         booking={activeBookingModal}
         onClose={() => setActiveBookingModal(null)}
+      />
+
+      <CorporateServiceModal
+        isOpen={showCorporateModal}
+        onClose={() => setShowCorporateModal(false)}
       />
     </PhoneFrame>
   );
