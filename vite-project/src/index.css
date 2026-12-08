@@ -1,0 +1,312 @@
+:root {
+  --blue-600: #1d4ed8;
+  --blue-500: #2563eb;
+  --blue-400: #3b82f6;
+  --blue-50: #eff6ff;
+  --amber-600: #d97706;
+  --amber-500: #f59e0b;
+  --amber-50: #fffbeb;
+  --emerald-600: #059669;
+  --emerald-50: #ecfdf5;
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --slate-50: #f8fafc;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0f172a;
+  color: var(--slate-900);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* Desktop Phone Wrapper Stage */
+.desktop-stage {
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at 20% 20%, #1e3a8a 0%, #0f172a 55%, #020617 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  gap: 14px;
+}
+
+.stage-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  color: #e2e8f0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.stage-badge span.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+/* Realistic Smartphone Frame */
+.phone-chassis {
+  position: relative;
+  width: 396px;
+  height: 836px;
+  max-height: calc(100vh - 70px);
+  background: #0b0f19;
+  border-radius: 50px;
+  padding: 11px;
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.65),
+    0 0 0 2px #334155,
+    inset 0 0 0 2px #1e293b;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Side Hardware Buttons */
+.phone-btn-power {
+  position: absolute;
+  right: -4px;
+  top: 190px;
+  width: 4px;
+  height: 68px;
+  background: #334155;
+  border-radius: 0 3px 3px 0;
+}
+
+.phone-btn-vol-up {
+  position: absolute;
+  left: -4px;
+  top: 165px;
+  width: 4px;
+  height: 44px;
+  background: #334155;
+  border-radius: 3px 0 0 3px;
+}
+
+.phone-btn-vol-down {
+  position: absolute;
+  left: -4px;
+  top: 222px;
+  width: 4px;
+  height: 44px;
+  background: #334155;
+  border-radius: 3px 0 0 3px;
+}
+
+.phone-screen {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  background: var(--slate-50);
+  border-radius: 40px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Status Bar */
+.status-bar {
+  position: relative;
+  z-index: 50;
+  height: 42px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.dynamic-island {
+  position: absolute;
+  left: 50%;
+  top: 9px;
+  transform: translateX(-50%);
+  width: 108px;
+  height: 26px;
+  background: #020617;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+}
+
+.dynamic-island-cam {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #38bdf8, #0f172a 70%);
+  border: 1px solid #1e293b;
+}
+
+/* Main Scrollable App Body */
+.app-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background: var(--slate-50);
+}
+
+.app-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+  position: relative;
+  z-index: 40;
+  background: #ffffff;
+  border-top: 1px solid var(--slate-200);
+  padding: 8px 10px 6px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.nav-item {
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 4px;
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--slate-500);
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+
+.nav-item.active {
+  color: var(--blue-600);
+  background: var(--blue-50);
+}
+
+.nav-item.active.school-accent {
+  color: var(--amber-600);
+  background: var(--amber-50);
+}
+
+.nav-item.active.driver-accent {
+  color: var(--emerald-600);
+  background: var(--emerald-50);
+}
+
+.home-indicator-wrap {
+  background: #ffffff;
+  padding: 4px 0 7px;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.home-indicator {
+  width: 120px;
+  height: 4px;
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+
+/* Leaflet map fixes inside phone frame */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.gps-pulse {
+  width: 14px;
+  height: 14px;
+  background: #2563eb;
+  border: 2.5px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.5);
+  position: relative;
+}
+
+.gps-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.35);
+  animation: pulseRing 1.8s infinite ease-out;
+}
+
+/* Responsive: on real mobile devices fill the screen cleanly */
+@media (max-width: 480px) {
+  .desktop-stage {
+    padding: 0;
+    background: #ffffff;
+  }
+  .stage-badge {
+    display: none;
+  }
+  .phone-chassis {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .phone-btn-power,
+  .phone-btn-vol-up,
+  .phone-btn-vol-down,
+  .dynamic-island {
+    display: none;
+  }
+  .phone-screen {
+    border-radius: 0;
+  }
+}
