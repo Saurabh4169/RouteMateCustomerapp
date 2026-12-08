@@ -1,234 +1,263 @@
 import React, { useState } from 'react';
-import { CarFront, History, Star, MapPin, ShieldCheck, IndianRupee } from 'lucide-react';
-import { VEHICLES_BY_MODE, SERVICE_MODES } from '../data/mockData';
+import { Calendar, ChevronDown, RotateCcw, ArrowRight } from 'lucide-react';
+import { VehicleIcon } from '../components/VehicleIcon';
 
 export function TransportScreen({ bookings, onQuickBookMode }) {
-  const [subTab, setSubTab] = useState('available');
+  const [categoryFilter, setCategoryFilter] = useState('all');
+
+  const filteredBookings = bookings.filter(
+    (b) => categoryFilter === 'all' || b.mode === categoryFilter
+  );
+
+  const getVehicleType = (b) => {
+    if (b.mode === 'school') return 'school van';
+    if (b.mode === 'driver') return 'driver';
+    if (b.vehicleName?.toLowerCase().includes('auto')) return 'auto';
+    if (b.vehicleName?.toLowerCase().includes('van')) return 'van';
+    return 'car';
+  };
 
   return (
-    <div style={{ padding: '14px 14px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <div>
-        <h1 style={{ fontSize: 19, fontWeight: 800, color: '#0f172a' }}>
-          Transport & Bookings
-        </h1>
-        <p style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>
-          Available vehicles nearby & your previous ride history
-        </p>
-      </div>
+    <div style={{ padding: '14px 14px 28px', background: '#ffffff', minHeight: '100%' }}>
+      {/* Header */}
+      <h1 style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', marginBottom: 12 }}>
+        Activity
+      </h1>
 
-      {/* Sub-tab Switcher */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 6,
-          background: '#e2e8f0',
-          padding: 4,
-          borderRadius: 12,
-        }}
-      >
+      {/* Filter Pills: Category | Services */}
+      <div style={{ display: 'flex', gap: 8, marginBottom: 18 }}>
         <button
           type="button"
-          onClick={() => setSubTab('available')}
+          onClick={() =>
+            setCategoryFilter((prev) =>
+              prev === 'all'
+                ? 'office'
+                : prev === 'office'
+                  ? 'school'
+                  : prev === 'school'
+                    ? 'driver'
+                    : 'all'
+            )
+          }
           style={{
-            border: 'none',
-            borderRadius: 9,
-            padding: '8px',
+            border: '1px solid #cbd5e1',
+            background: categoryFilter !== 'all' ? '#eff6ff' : '#ffffff',
+            color: categoryFilter !== 'all' ? '#1d4ed8' : '#0f172a',
+            borderRadius: 999,
+            padding: '6px 13px',
             fontSize: 12,
             fontWeight: 700,
-            cursor: 'pointer',
-            background: subTab === 'available' ? '#ffffff' : 'transparent',
-            color: subTab === 'available' ? '#0f172a' : '#475569',
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'center',
-            gap: 6,
+            gap: 5,
+            cursor: 'pointer',
           }}
         >
-          <CarFront size={14} />
-          Available Transport
+          <span>
+            {categoryFilter === 'all'
+              ? 'Category'
+              : categoryFilter === 'office'
+                ? 'Office'
+                : categoryFilter === 'school'
+                  ? 'School Van'
+                  : 'Driver'}
+          </span>
+          <ChevronDown size={13} />
         </button>
+
         <button
           type="button"
-          onClick={() => setSubTab('history')}
+          onClick={() => setCategoryFilter('all')}
           style={{
-            border: 'none',
-            borderRadius: 9,
-            padding: '8px',
+            border: '1px solid #cbd5e1',
+            background: '#ffffff',
+            color: '#0f172a',
+            borderRadius: 999,
+            padding: '6px 13px',
             fontSize: 12,
             fontWeight: 700,
-            cursor: 'pointer',
-            background: subTab === 'history' ? '#ffffff' : 'transparent',
-            color: subTab === 'history' ? '#0f172a' : '#475569',
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'center',
-            gap: 6,
+            gap: 5,
+            cursor: 'pointer',
           }}
         >
-          <History size={14} />
-          Previous Bookings ({bookings.length})
+          <span>Services</span>
+          <ChevronDown size={13} />
         </button>
       </div>
 
-      {subTab === 'available' ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {SERVICE_MODES.map((mode) => (
+      {/* Upcoming Section (Exact Reference Layout) */}
+      <div style={{ marginBottom: 20 }}>
+        <h2 style={{ fontSize: 16, fontWeight: 800, color: '#0f172a', marginBottom: 10 }}>
+          Upcoming
+        </h2>
+        <button
+          type="button"
+          onClick={() => onQuickBookMode('office')}
+          style={{
+            width: '100%',
+            border: '1px solid #e2e8f0',
+            background: '#ffffff',
+            borderRadius: 16,
+            padding: '13px 14px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            cursor: 'pointer',
+            textAlign: 'left',
+          }}
+        >
+          <div
+            style={{
+              width: 42,
+              height: 42,
+              borderRadius: 12,
+              background: '#eff6ff',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+            }}
+          >
+            <Calendar size={20} color="#1d4ed8" />
+          </div>
+          <div>
+            <div style={{ fontSize: 13.5, fontWeight: 800, color: '#0f172a' }}>
+              You have no upcoming trips
+            </div>
             <div
-              key={mode.id}
               style={{
-                background: '#ffffff',
-                borderRadius: 16,
-                padding: 12,
-                border: '1px solid #e2e8f0',
+                fontSize: 12,
+                fontWeight: 600,
+                color: '#1d4ed8',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 4,
+                marginTop: 2,
               }}
             >
+              <span>Reserve your trip</span>
+              <ArrowRight size={13} />
+            </div>
+          </div>
+        </button>
+      </div>
+
+      {/* Past Section (ONLY Past Bookings — Exact Reference Layout) */}
+      <div>
+        <h2 style={{ fontSize: 16, fontWeight: 800, color: '#0f172a', marginBottom: 12 }}>Past</h2>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          {filteredBookings.map((b) => {
+            const parts = b.date.split(',');
+            const datePart = parts[0] || 'Dec 7';
+            const timePart = parts[1]?.trim() || '09:15 AM';
+            const [dayOrMonth, numOrDay] = datePart.split(' ');
+
+            return (
               <div
+                key={b.id}
                 style={{
                   display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  marginBottom: 8,
+                  alignItems: 'flex-start',
+                  gap: 10,
                 }}
               >
-                <span style={{ fontSize: 13, fontWeight: 800, color: mode.accent }}>
-                  {mode.label}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onQuickBookMode(mode.id)}
+                {/* Left Date Pill */}
+                <div
                   style={{
-                    border: 'none',
-                    background: mode.accentSoft,
-                    color: mode.accent,
-                    padding: '4px 9px',
-                    borderRadius: 999,
-                    fontSize: 10.5,
-                    fontWeight: 700,
-                    cursor: 'pointer',
+                    width: 44,
+                    padding: '8px 4px',
+                    borderRadius: 12,
+                    background: '#f1f5f9',
+                    textAlign: 'center',
+                    flexShrink: 0,
                   }}
                 >
-                  Book Now →
-                </button>
-              </div>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: '#475569' }}>
+                    {dayOrMonth}
+                  </div>
+                  <div style={{ fontSize: 13, fontWeight: 800, color: '#0f172a' }}>
+                    {numOrDay || '7'}
+                  </div>
+                </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-                {VEHICLES_BY_MODE[mode.id].map((v) => (
-                  <div
-                    key={v.id}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      padding: '8px 10px',
-                      background: '#f8fafc',
-                      borderRadius: 12,
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                      <span style={{ fontSize: 20 }}>{v.emoji}</span>
-                      <div>
-                        <div style={{ fontSize: 12, fontWeight: 700, color: '#0f172a' }}>
-                          {v.name}
-                        </div>
-                        <div style={{ fontSize: 10.5, color: '#64748b' }}>
-                          {v.vehicleNo} • ★ {v.rating} • {v.etaMins} min
-                        </div>
+                {/* Right Booking Card */}
+                <div
+                  style={{
+                    flex: 1,
+                    border: '1px solid #e2e8f0',
+                    borderRadius: 16,
+                    padding: 12,
+                    background: '#ffffff',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 11 }}>
+                    <div
+                      style={{
+                        width: 52,
+                        height: 52,
+                        borderRadius: 14,
+                        background: '#f8fafc',
+                        border: '1px solid #e2e8f0',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <VehicleIcon type={getVehicleType(b)} size={42} />
+                    </div>
+
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontSize: 11.5, color: '#64748b', fontWeight: 600 }}>
+                        {b.vehicleName} • {timePart}
+                      </div>
+                      <div
+                        style={{
+                          fontSize: 14,
+                          fontWeight: 800,
+                          color: '#0f172a',
+                          marginTop: 2,
+                          lineHeight: 1.25,
+                        }}
+                      >
+                        {b.to}
+                      </div>
+                      <div style={{ fontSize: 12, color: '#475569', marginTop: 3 }}>
+                        ₹{b.amount} • {b.distanceKm} km • {b.status}
                       </div>
                     </div>
-                    <div style={{ fontSize: 11.5, fontWeight: 800, color: '#0f172a' }}>
-                      ₹{v.baseFare}+
-                    </div>
                   </div>
-                ))}
+
+                  <button
+                    type="button"
+                    onClick={() => onQuickBookMode(b.mode)}
+                    style={{
+                      marginTop: 10,
+                      border: 'none',
+                      borderRadius: 999,
+                      padding: '7px 14px',
+                      background: '#eff6ff',
+                      color: '#1d4ed8',
+                      fontSize: 12,
+                      fontWeight: 700,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <RotateCcw size={13} />
+                    <span>Rebook</span>
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
-      ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {bookings.map((b) => (
-            <div
-              key={b.id}
-              style={{
-                background: '#ffffff',
-                borderRadius: 16,
-                padding: 12,
-                border: '1px solid #e2e8f0',
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  marginBottom: 6,
-                }}
-              >
-                <span style={{ fontSize: 12, fontWeight: 800, color: '#0f172a' }}>
-                  {b.vehicleName}
-                </span>
-                <span
-                  style={{
-                    fontSize: 10,
-                    fontWeight: 700,
-                    padding: '2px 8px',
-                    borderRadius: 999,
-                    background: b.status === 'Confirmed' ? '#eff6ff' : '#ecfdf5',
-                    color: b.status === 'Confirmed' ? '#1d4ed8' : '#059669',
-                  }}
-                >
-                  {b.status}
-                </span>
-              </div>
-
-              <div style={{ fontSize: 11, color: '#64748b', marginBottom: 6 }}>
-                {b.date} • ID: {b.id} • OTP: <strong>{b.otp}</strong>
-              </div>
-
-              <div
-                style={{
-                  fontSize: 11.5,
-                  color: '#334155',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 5,
-                  marginBottom: 8,
-                }}
-              >
-                <MapPin size={12} color="#1d4ed8" style={{ flexShrink: 0 }} />
-                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {b.from} → {b.to}
-                </span>
-              </div>
-
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  borderTop: '1px solid #f1f5f9',
-                  paddingTop: 7,
-                  fontSize: 11.5,
-                  fontWeight: 700,
-                }}
-              >
-                <span style={{ color: '#475569' }}>{b.distanceKm} km</span>
-                <span
-                  style={{
-                    color: '#0f172a',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                  }}
-                >
-                  <IndianRupee size={12} />
-                  {b.amount}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+      </div>
     </div>
   );
 }

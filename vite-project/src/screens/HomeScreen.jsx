@@ -21,9 +21,13 @@ import {
   Footprints,
   User,
   Sparkles,
+  ArrowRight,
+  GraduationCap,
+  Send,
 } from 'lucide-react';
 import { LiveMap } from '../components/LiveMap';
 import { HomePromoFooter } from '../components/HomePromoFooter';
+import { VehicleIcon } from '../components/VehicleIcon';
 import {
   SERVICE_MODES,
   NEAREST_PICKUP_HUBS,
@@ -641,7 +645,7 @@ export function HomeScreen({
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <span style={{ fontSize: 26 }}>{v.emoji}</span>
+                    <VehicleIcon type={v.type} size={42} />
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <span style={{ fontSize: 13.5, fontWeight: 800, color: '#0f172a' }}>
@@ -882,56 +886,145 @@ export function HomeScreen({
   // ==========================================================
   return (
     <div style={{ background: '#ffffff', minHeight: '100%' }}>
-      {/* Top Dark Premium Promo Banner (like Screenshot 1) */}
+      {/* Hero Banner (Exact Layout Match + RouteMate Navy/Blue/Gold Colors) */}
       <div
         style={{
-          background: 'radial-gradient(circle at 80% 30%, #1e293b 0%, #020617 75%)',
-          color: '#ffffff',
-          padding: '16px 16px 22px',
           position: 'relative',
-          overflow: 'hidden',
+          padding: '14px 16px 34px',
+          backgroundImage: `linear-gradient(180deg, rgba(2,6,23,0.82) 0%, rgba(15,23,42,0.45) 55%, rgba(2,6,23,0.55) 100%), url('/home-hero-bg.jpg')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          color: '#ffffff',
         }}
       >
-        {/* Glowing Accent Orb */}
+        {/* Top Row: RouteMate Brand (Left) + Current location pill (Right) */}
         <div
           style={{
-            position: 'absolute',
-            right: -18,
-            bottom: -24,
-            width: 110,
-            height: 110,
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, #f59e0b 0%, #ea580c 60%, transparent 75%)',
-            opacity: 0.85,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            marginBottom: 16,
           }}
-        />
-        <div style={{ position: 'relative', zIndex: 2, maxWidth: '75%' }}>
-          <div style={{ fontSize: 10.5, fontWeight: 700, color: '#fbbf24', letterSpacing: 0.6 }}>
-            ROUTEMATE 2026
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+            <Send size={18} color="#38bdf8" strokeWidth={2.3} />
+            <span style={{ fontSize: 17, fontWeight: 800, letterSpacing: -0.3 }}>
+              <span style={{ color: '#ffffff' }}>Route</span>
+              <span style={{ color: '#fbbf24' }}>Mate</span>
+            </span>
           </div>
-          <h1 style={{ fontSize: 19, fontWeight: 800, lineHeight: 1.2, marginTop: 3 }}>
-            Smart Office, School Van & Driver
-          </h1>
-          <p style={{ fontSize: 11.5, color: '#cbd5e1', marginTop: 4, marginBottom: 12 }}>
-            Save up to 40% with 1-Month & 3-Month passes
-          </p>
+
           <button
             type="button"
-            onClick={onGoToPasses}
+            onClick={onFetchLiveLocation}
             style={{
-              border: 'none',
+              border: '1px solid rgba(255,255,255,0.22)',
+              background: 'rgba(15,23,42,0.58)',
+              backdropFilter: 'blur(8px)',
               borderRadius: 999,
-              padding: '7px 14px',
-              background: 'rgba(255,255,255,0.16)',
+              padding: '6px 12px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 5,
               color: '#ffffff',
               fontSize: 11.5,
               fontWeight: 700,
               cursor: 'pointer',
-              backdropFilter: 'blur(8px)',
             }}
           >
-            View Passes
+            <MapPin size={12} color="#38bdf8" />
+            <span>{isLocating ? 'Locating...' : 'Current location'}</span>
+            <ChevronDown size={13} color="#cbd5e1" />
           </button>
+        </div>
+
+        {/* Big Editorial Headline */}
+        <h1
+          style={{
+            fontFamily: 'Georgia, Cambria, "Times New Roman", serif',
+            fontSize: 31,
+            fontWeight: 700,
+            lineHeight: 1.08,
+            letterSpacing: -0.6,
+            marginBottom: 10,
+            textShadow: '0 2px 14px rgba(0,0,0,0.4)',
+          }}
+        >
+          Commute <span style={{ color: '#fbbf24' }}>beyond</span>
+          <br />
+          the <span style={{ color: '#38bdf8' }}>traffic.</span>
+        </h1>
+
+        <p
+          style={{
+            fontSize: 12.5,
+            color: '#f1f5f9',
+            fontWeight: 500,
+            lineHeight: 1.4,
+            marginBottom: 20,
+            textShadow: '0 1px 6px rgba(0,0,0,0.4)',
+          }}
+        >
+          <span style={{ color: '#fbbf24', fontWeight: 700 }}>Daily vans</span> &{' '}
+          <span style={{ color: '#38bdf8', fontWeight: 700 }}>verified seats</span> across Noida
+          corridors.
+        </p>
+
+        {/* Search Pill INSIDE Hero (just above white sheet) */}
+        <div
+          onClick={() => setStep('plan')}
+          style={{
+            background: '#ffffff',
+            borderRadius: 999,
+            padding: '6px 6px 6px 16px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            cursor: 'pointer',
+            boxShadow: '0 10px 28px rgba(2, 6, 23, 0.28)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <Search size={18} color="#64748b" />
+            <span style={{ fontSize: 14.5, fontWeight: 600, color: '#475569' }}>
+              Where to in Noida?
+            </span>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onFetchLiveLocation();
+              }}
+              title="Fetch Live GPS"
+              style={{
+                border: 'none',
+                background: 'transparent',
+                padding: 4,
+                display: 'flex',
+                cursor: 'pointer',
+              }}
+            >
+              <LocateFixed size={17} color="#1d4ed8" />
+            </button>
+            <div
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: '50%',
+                background: '#1d4ed8',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#ffffff',
+                boxShadow: '0 4px 12px rgba(29, 78, 216, 0.35)',
+              }}
+            >
+              <ArrowRight size={18} strokeWidth={2.5} />
+            </div>
+          </div>
         </div>
       </div>
 
@@ -939,72 +1032,14 @@ export function HomeScreen({
       <div
         style={{
           background: '#ffffff',
-          borderTopLeftRadius: 22,
-          borderTopRightRadius: 22,
-          marginTop: -12,
+          borderTopLeftRadius: 24,
+          borderTopRightRadius: 24,
+          marginTop: -18,
           position: 'relative',
           zIndex: 5,
-          padding: '14px 14px 0',
+          padding: '8px 14px 0',
         }}
       >
-        {/* Current Location & Inbox Row */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            marginBottom: 12,
-          }}
-        >
-          <button
-            type="button"
-            onClick={onFetchLiveLocation}
-            style={{
-              border: 'none',
-              background: 'transparent',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 6,
-              cursor: 'pointer',
-              padding: 0,
-            }}
-          >
-            <span
-              style={{
-                width: 9,
-                height: 9,
-                borderRadius: '50%',
-                background: '#2563eb',
-                boxShadow: '0 0 0 3px #dbeafe',
-              }}
-            />
-            <span style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>
-              {isLocating ? 'Fetching GPS...' : currentLocation.shortName}
-            </span>
-            <ChevronDown size={14} color="#64748b" />
-          </button>
-
-          <button
-            type="button"
-            onClick={onGoToPasses}
-            style={{
-              border: 'none',
-              background: '#f8fafc',
-              padding: '5px 10px',
-              borderRadius: 999,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 5,
-              fontSize: 11.5,
-              fontWeight: 700,
-              color: '#0f172a',
-              cursor: 'pointer',
-            }}
-          >
-            <Bell size={13} />
-            <span>Inbox</span>
-          </button>
-        </div>
 
         {/* Underlined Service Mode Tabs: Office | School Van | Driver Rent */}
         <div
@@ -1017,6 +1052,12 @@ export function HomeScreen({
         >
           {SERVICE_MODES.map((mode) => {
             const active = mode.id === serviceMode;
+            const ModeIcon =
+              mode.id === 'school'
+                ? GraduationCap
+                : mode.id === 'driver'
+                  ? User
+                  : Briefcase;
             return (
               <button
                 key={mode.id}
@@ -1024,70 +1065,24 @@ export function HomeScreen({
                 onClick={() => handleModeSwitch(mode.id)}
                 style={{
                   border: 'none',
-                  borderBottom: active ? '2.5px solid #0f172a' : '2.5px solid transparent',
+                  borderBottom: active ? '2.5px solid #1d4ed8' : '2.5px solid transparent',
                   background: 'transparent',
-                  padding: '8px 4px',
+                  padding: '9px 4px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: 6,
                   fontSize: 12.5,
                   fontWeight: active ? 800 : 600,
-                  color: active ? '#0f172a' : '#64748b',
+                  color: active ? '#1d4ed8' : '#64748b',
                   cursor: 'pointer',
                 }}
               >
-                <span style={{ fontSize: 16 }}>{mode.icon}</span>
+                <ModeIcon size={15} />
                 <span>{mode.label}</span>
               </button>
             );
           })}
-        </div>
-
-        {/* Prominent "Where to?" Pill Search Bar (Clicking opens Plan your trip) */}
-        <div
-          onClick={() => setStep('plan')}
-          style={{
-            background: '#f1f5f9',
-            borderRadius: 999,
-            padding: '8px 8px 8px 16px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            cursor: 'pointer',
-            marginBottom: 14,
-            border: '1px solid #e2e8f0',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Search size={18} color="#0f172a" strokeWidth={2.5} />
-            <span style={{ fontSize: 16, fontWeight: 700, color: '#0f172a' }}>Where to?</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setStep('plan');
-            }}
-            style={{
-              border: 'none',
-              background: '#ffffff',
-              borderRadius: 999,
-              padding: '7px 12px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 6,
-              fontSize: 12,
-              fontWeight: 700,
-              color: '#0f172a',
-              boxShadow: '0 1px 4px rgba(0,0,0,0.08)',
-              cursor: 'pointer',
-            }}
-          >
-            <Calendar size={13} />
-            <span>Later</span>
-          </button>
         </div>
 
         {/* Recent / Quick Destinations (Spacious: top 2) */}

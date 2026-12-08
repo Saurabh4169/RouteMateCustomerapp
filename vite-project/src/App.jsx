@@ -108,7 +108,7 @@ export function App() {
     setActiveBookingModal(newBooking);
   };
 
-  const handleActivatePass = (mode, plan) => {
+  const handleActivatePass = (mode, plan, customRoute) => {
     const totalRides = plan.id === '1d' ? 2 : plan.id === '7d' ? 14 : plan.id === '1m' ? 50 : 150;
     const newPass = {
       id: `PASS-${mode.toUpperCase().slice(0, 3)}-${Math.floor(1000 + Math.random() * 8999)}`,
@@ -116,8 +116,15 @@ export function App() {
       title: `${
         mode === 'school' ? 'School Van' : mode === 'driver' ? 'Driver Rent' : 'Office Commute'
       } • ${plan.label} Pass`,
-      route: `${currentLocation.shortName} → ${destination.name.split(',')[0]}`,
-      validTill: plan.id === '1d' ? '09 Dec 2026' : plan.id === '7d' ? '15 Dec 2026' : '08 Jan 2027',
+      route: customRoute || `${currentLocation.shortName} → ${destination.name.split(',')[0]}`,
+      validTill:
+        plan.id === '1d'
+          ? '09 Dec 2026'
+          : plan.id === '7d'
+            ? '15 Dec 2026'
+            : plan.id === '1m'
+              ? '08 Jan 2027'
+              : '08 Mar 2027',
       ridesLeft: totalRides,
       totalRides,
       status: 'Active',
@@ -177,7 +184,14 @@ export function App() {
       )}
 
       {activeTab === 'passes' && (
-        <PassesScreen passes={passes} onActivatePass={handleActivatePass} />
+        <PassesScreen
+          passes={passes}
+          currentLocation={currentLocation}
+          destination={destination}
+          isLocating={isLocating}
+          onFetchLiveLocation={handleFetchLiveLocation}
+          onActivatePass={handleActivatePass}
+        />
       )}
 
       {activeTab === 'transport' && (

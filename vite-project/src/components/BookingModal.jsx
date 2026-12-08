@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { VehicleIcon } from './VehicleIcon';
 import {
   CheckCircle2,
   X,
@@ -313,17 +314,26 @@ export function BookingModal({ booking, onClose }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div
               style={{
-                width: 42,
-                height: 42,
+                width: 46,
+                height: 46,
                 borderRadius: 12,
-                background: '#e2e8f0',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: 22,
               }}
             >
-              {booking.emoji}
+              <VehicleIcon
+                type={
+                  booking.mode === 'school'
+                    ? 'school van'
+                    : booking.mode === 'driver'
+                      ? 'driver'
+                      : booking.vehicleName
+                }
+                size={38}
+              />
             </div>
             <div>
               <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>
