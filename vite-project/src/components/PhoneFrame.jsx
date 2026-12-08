@@ -43,23 +43,20 @@ export function PhoneFrame({
                   className={`nav-item ${isActive ? 'active' : ''}`}
                 >
                   <div style={{ position: 'relative', display: 'flex' }}>
-                    <Icon size={19} strokeWidth={isActive ? 2.5 : 2} />
-                    {item.dot && (
-                      <span
-                        style={{
-                          position: 'absolute',
-                          top: -2,
-                          right: -5,
-                          width: 8,
-                          height: 8,
-                          borderRadius: '50%',
-                          background: '#2563eb',
-                          border: '1.5px solid #ffffff',
-                        }}
-                      />
-                    )}
+                    <Icon size={18} strokeWidth={isActive ? 2.4 : 1.9} />
                   </div>
                   <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      style={{
+                        width: 5,
+                        height: 5,
+                        borderRadius: '50%',
+                        background: '#1d4ed8',
+                        marginTop: 1,
+                      }}
+                    />
+                  )}
                 </button>
               );
             })}
