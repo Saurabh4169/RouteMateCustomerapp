@@ -558,72 +558,60 @@ export function HomeScreen({
             }}
           />
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-            <h2 style={{ fontSize: 16, fontWeight: 800, color: '#0f172a' }}>Choose a trip</h2>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              marginBottom: 12,
+            }}
+          >
+            <h2 style={{ fontSize: 17, fontWeight: 800, color: '#0f172a', letterSpacing: -0.2 }}>
+              Choose a trip
+            </h2>
             <span
               style={{
                 fontSize: 10.5,
                 fontWeight: 700,
-                color: '#b91c1c',
+                color: '#1d4ed8',
+                background: '#eff6ff',
+                padding: '3px 9px',
+                borderRadius: 999,
                 display: 'flex',
                 alignItems: 'center',
                 gap: 4,
               }}
             >
-              <Tag size={11} /> 16% promotion applied
+              <Tag size={11} /> 16% OFF
             </span>
           </div>
-
-          {/* Office 500m Hub Notice */}
-          {serviceMode === 'office' && (
-            <div
-              style={{
-                background: '#eff6ff',
-                borderRadius: 10,
-                padding: '7px 10px',
-                marginBottom: 8,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                fontSize: 11,
-                color: '#1e3a8a',
-                fontWeight: 600,
-              }}
-            >
-              <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                <Footprints size={13} color="#1d4ed8" />
-                Pickup within 500m: <strong>{nearestHub.name}</strong>
-              </span>
-              <span>{nearestHub.distanceMeters}m</span>
-            </div>
-          )}
 
           {/* School Van Safety Notice */}
           {serviceMode === 'school' && (
             <div
               style={{
-                background: '#fffbeb',
-                borderRadius: 10,
-                padding: '7px 10px',
-                marginBottom: 8,
+                background: '#eff6ff',
+                borderRadius: 12,
+                padding: '8px 11px',
+                marginBottom: 10,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 fontSize: 11,
-                color: '#92400e',
+                color: '#1e3a8a',
                 fontWeight: 700,
               }}
             >
-              <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                <Video size={13} color="#d97706" />
-                Live In-Van Camera & Parent SMS Active
+              <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <Video size={13} color="#1d4ed8" />
+                Live In-Van Camera & Parent SMS Included
               </span>
               <span>OTP</span>
             </div>
           )}
 
-          {/* Vehicle Options (Auto, Car, Van ONLY — Zero Bike) */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 7, marginBottom: 12 }}>
+          {/* Vehicle Options (Auto, Car, Van ONLY — Clean, No ETA time clutter) */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 14 }}>
             {vehicles.map((v) => {
               const isSelected = v.id === selectedVehicle?.id;
               const fare = Math.round(v.baseFare + distanceKm * v.perKm);
@@ -633,48 +621,51 @@ export function HomeScreen({
                   type="button"
                   onClick={() => setSelectedVehicleId(v.id)}
                   style={{
-                    border: isSelected ? '2px solid #0f172a' : '1px solid #e2e8f0',
-                    background: isSelected ? '#f8fafc' : '#ffffff',
-                    borderRadius: 14,
-                    padding: '9px 11px',
+                    border: isSelected ? '2px solid #1d4ed8' : '1px solid #e2e8f0',
+                    background: isSelected ? '#eff6ff' : '#ffffff',
+                    borderRadius: 16,
+                    padding: '10px 12px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     cursor: 'pointer',
                     textAlign: 'left',
+                    transition: 'all 0.15s ease',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <VehicleIcon type={v.type} size={42} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
+                    <div
+                      style={{
+                        width: 46,
+                        height: 46,
+                        borderRadius: 12,
+                        background: '#ffffff',
+                        border: '1px solid #e2e8f0',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <VehicleIcon type={v.type} size={38} />
+                    </div>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <span style={{ fontSize: 13.5, fontWeight: 800, color: '#0f172a' }}>
+                        <span style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
                           {v.name}
                         </span>
-                        <span style={{ fontSize: 11, color: '#475569', fontWeight: 600 }}>
-                          👤{v.seats}
-                        </span>
-                        <span
-                          style={{
-                            fontSize: 9.5,
-                            fontWeight: 700,
-                            background: v.badgeColor,
-                            color: '#ffffff',
-                            padding: '1.5px 6px',
-                            borderRadius: 5,
-                          }}
-                        >
-                          {v.badge}
+                        <span style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>
+                          • {v.seats} seats
                         </span>
                       </div>
-                      <div style={{ fontSize: 10.5, color: '#64748b', marginTop: 2 }}>
-                        {v.etaMins} min away • {v.subtitle}
+                      <div style={{ fontSize: 11, color: '#475569', marginTop: 2 }}>
+                        {v.subtitle}
                       </div>
                     </div>
                   </div>
 
-                  <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: 14.5, fontWeight: 800, color: '#0f172a' }}>₹{fare}</div>
+                  <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                    <div style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>₹{fare}</div>
                     {v.strikePriceAdd > 0 && (
                       <div
                         style={{
@@ -692,24 +683,44 @@ export function HomeScreen({
             })}
           </div>
 
-          {/* Subscription Plan Selector (1 Day, 7 Days, 1 Month, 3 Months) */}
-          <div style={{ marginBottom: 12 }}>
+          {/* Subscription Plan Selector (Modern Frosted Glass Style) */}
+          <div style={{ marginBottom: 14 }}>
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                marginBottom: 6,
+                marginBottom: 8,
               }}
             >
-              <span style={{ fontSize: 12, fontWeight: 800, color: '#0f172a' }}>
-                Select Plan / Subscription
+              <span style={{ fontSize: 13, fontWeight: 800, color: '#0f172a' }}>
+                Select Plan
               </span>
-              <span style={{ fontSize: 10.5, fontWeight: 700, color: '#16a34a' }}>
+              <span
+                style={{
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                  color: '#475569',
+                  background: '#f1f5f9',
+                  padding: '2px 8px',
+                  borderRadius: 999,
+                }}
+              >
                 Save up to 50%
               </span>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6 }}>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(4, 1fr)',
+                gap: 7,
+                background: '#f8fafc',
+                padding: 5,
+                borderRadius: 16,
+                border: '1px solid #e2e8f0',
+              }}
+            >
               {plans.map((plan) => {
                 const active = plan.id === selectedPlan.id;
                 const price = plan.id === '1d' ? singleRideFare : plan.price;
@@ -719,27 +730,56 @@ export function HomeScreen({
                     type="button"
                     onClick={() => setSelectedPlanId(plan.id)}
                     style={{
-                      border: active ? '2px solid #0f172a' : '1px solid #e2e8f0',
-                      background: active ? '#0f172a' : '#f8fafc',
-                      color: active ? '#ffffff' : '#0f172a',
-                      borderRadius: 11,
-                      padding: '7px 4px',
+                      position: 'relative',
+                      border: active ? '1.5px solid #0f172a' : '1px solid #e2e8f0',
+                      background: active
+                        ? 'linear-gradient(145deg, rgba(226, 232, 240, 0.85) 0%, rgba(241, 245, 249, 0.95) 100%)'
+                        : '#ffffff',
+                      backdropFilter: active ? 'blur(10px)' : 'none',
+                      color: '#0f172a',
+                      borderRadius: 12,
+                      padding: '9px 4px',
                       textAlign: 'center',
                       cursor: 'pointer',
+                      boxShadow: active
+                        ? '0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255,255,255,0.9)'
+                        : '0 1px 2px rgba(15, 23, 42, 0.03)',
+                      transition: 'all 0.16s ease',
                     }}
                   >
-                    <div style={{ fontSize: 11, fontWeight: 800 }}>{plan.label}</div>
-                    <div style={{ fontSize: 11.5, fontWeight: 800, marginTop: 2 }}>₹{price}</div>
-                    {plan.save && (
+                    <div
+                      style={{
+                        fontSize: 10.5,
+                        fontWeight: active ? 800 : 600,
+                        color: active ? '#0f172a' : '#475569',
+                      }}
+                    >
+                      {plan.label}
+                    </div>
+                    <div
+                      style={{
+                        fontSize: 13,
+                        fontWeight: 800,
+                        color: '#0f172a',
+                        marginTop: 2,
+                      }}
+                    >
+                      ₹{price}
+                    </div>
+                    {plan.save ? (
                       <div
                         style={{
                           fontSize: 8.5,
                           fontWeight: 700,
-                          color: active ? '#fbbf24' : '#16a34a',
-                          marginTop: 1,
+                          color: active ? '#1d4ed8' : '#64748b',
+                          marginTop: 2,
                         }}
                       >
                         {plan.save}
+                      </div>
+                    ) : (
+                      <div style={{ fontSize: 8.5, color: '#94a3b8', marginTop: 2 }}>
+                        Single
                       </div>
                     )}
                   </button>
@@ -758,12 +798,12 @@ export function HomeScreen({
               alignItems: 'center',
               justifyContent: 'space-between',
               padding: '8px 4px',
-              marginBottom: 8,
+              marginBottom: 10,
               cursor: 'pointer',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <CreditCard size={16} color="#16a34a" />
+              <CreditCard size={16} color="#1d4ed8" />
               <span style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a' }}>
                 {paymentMethod}
               </span>
@@ -771,29 +811,48 @@ export function HomeScreen({
             <ChevronRight size={16} color="#64748b" />
           </div>
 
-          <button
-            type="button"
-            onClick={() => setStep('confirm_spot')}
-            style={{
-              width: '100%',
-              border: 'none',
-              borderRadius: 14,
-              padding: '13px 16px',
-              background: '#0f172a',
-              color: '#ffffff',
-              fontSize: 14,
-              fontWeight: 800,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <span>
-              Choose {selectedVehicle.name} ({selectedPlan.label})
-            </span>
-            <span>₹{finalAmount} →</span>
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
+            <button
+              type="button"
+              onClick={() => setStep('confirm_spot')}
+              style={{
+                flex: 1,
+                height: 50,
+                border: 'none',
+                borderRadius: 12,
+                background: '#0f172a',
+                color: '#ffffff',
+                fontSize: 15,
+                fontWeight: 700,
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              Choose {selectedVehicle.type}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setStep('plan')}
+              title="Schedule for later"
+              style={{
+                width: 50,
+                height: 50,
+                border: '1px solid #e2e8f0',
+                borderRadius: 12,
+                background: '#f1f5f9',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+                flexShrink: 0,
+              }}
+            >
+              <Calendar size={19} color="#0f172a" />
+            </button>
+          </div>
         </div>
       </div>
     );

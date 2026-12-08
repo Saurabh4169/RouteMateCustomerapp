@@ -31,9 +31,8 @@ export function LiveMap({
       attributionControl: false,
     });
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      subdomains: 'abcd',
     }).addTo(map);
 
     layerGroupRef.current = L.layerGroup().addTo(map);
@@ -172,9 +171,9 @@ export function LiveMap({
 
       const vIcon = L.divIcon({
         className: '',
-        html: `<div style="background:${isSelected ? '#0f172a' : '#ffffff'};color:${isSelected ? '#ffffff' : '#0f172a'};padding:2px 6px;border-radius:10px;font-size:13px;border:2px solid ${isSelected ? '#0f172a' : '#cbd5e1'};box-shadow:0 2px 6px rgba(0,0,0,0.22);display:flex;align-items:center;gap:3px;"><span>${v.emoji}</span><span style="font-size:9px;font-weight:700;">${v.etaMins}m</span></div>`,
-        iconSize: [48, 24],
-        iconAnchor: [24, 12],
+        html: `<div style="background:${isSelected ? '#1d4ed8' : '#ffffff'};color:${isSelected ? '#ffffff' : '#0f172a'};padding:3px 7px;border-radius:10px;font-size:13px;border:2px solid ${isSelected ? '#ffffff' : '#cbd5e1'};box-shadow:0 2px 6px rgba(0,0,0,0.22);display:flex;align-items:center;justify-content:center;"><span>${v.emoji}</span></div>`,
+        iconSize: [32, 26],
+        iconAnchor: [16, 13],
       });
 
       L.marker([vLat, vLng], { icon: vIcon }).addTo(group);

@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { VehicleIcon } from './VehicleIcon';
 import {
   CheckCircle2,
   X,
   Phone,
   MessageSquare,
-  ShieldCheck,
   Video,
   MapPin,
   Navigation,
@@ -14,6 +12,7 @@ import {
   BellRing,
   Camera,
 } from 'lucide-react';
+import { VehicleIcon } from './VehicleIcon';
 
 export function BookingModal({ booking, onClose }) {
   const [showCamera, setShowCamera] = useState(false);
@@ -31,12 +30,7 @@ export function BookingModal({ booking, onClose }) {
   if (!booking) return null;
 
   const isSchool = booking.mode === 'school';
-  const accent =
-    booking.mode === 'school'
-      ? '#d97706'
-      : booking.mode === 'driver'
-        ? '#059669'
-        : '#1d4ed8';
+  const accent = '#1d4ed8';
 
   return (
     <div
@@ -44,7 +38,7 @@ export function BookingModal({ booking, onClose }) {
         position: 'absolute',
         inset: 0,
         zIndex: 100,
-        background: 'rgba(15, 23, 42, 0.58)',
+        background: 'rgba(2, 6, 23, 0.62)',
         backdropFilter: 'blur(4px)',
         display: 'flex',
         flexDirection: 'column',
@@ -58,8 +52,11 @@ export function BookingModal({ booking, onClose }) {
           borderTopRightRadius: 26,
           maxHeight: '92%',
           overflowY: 'auto',
-          padding: '16px 16px 22px',
+          padding: '18px 16px 24px',
           boxShadow: '0 -10px 30px rgba(0,0,0,0.25)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 14,
         }}
       >
         {/* Header */}
@@ -68,17 +65,16 @@ export function BookingModal({ booking, onClose }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            marginBottom: 12,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <CheckCircle2 size={22} color="#16a34a" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+            <CheckCircle2 size={22} color={accent} />
             <div>
-              <div style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>
-                Booking Confirmed!
+              <div style={{ fontSize: 16, fontWeight: 800, color: '#0f172a' }}>
+                Booking Confirmed
               </div>
               <div style={{ fontSize: 11, color: '#64748b' }}>
-                ID: {booking.id} • {booking.planLabel}
+                {booking.id} • {booking.planLabel}
               </div>
             </div>
           </div>
@@ -104,22 +100,21 @@ export function BookingModal({ booking, onClose }) {
         {/* OTP Box */}
         <div
           style={{
-            background: isSchool ? '#fffbeb' : '#eff6ff',
-            border: `1.5px dashed ${accent}`,
+            background: '#eff6ff',
+            border: '1.5px dashed #1d4ed8',
             borderRadius: 16,
             padding: '12px 14px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            marginBottom: 12,
           }}
         >
           <div>
-            <div style={{ fontSize: 11, fontWeight: 700, color: accent, textTransform: 'uppercase' }}>
-              Ride Start OTP
+            <div style={{ fontSize: 11, fontWeight: 800, color: accent, letterSpacing: 0.4 }}>
+              RIDE START OTP
             </div>
             <div style={{ fontSize: 11, color: '#475569', marginTop: 2 }}>
-              Share with driver at pickup
+              Share at pickup point
             </div>
           </div>
           <div style={{ display: 'flex', gap: 6 }}>
@@ -131,7 +126,7 @@ export function BookingModal({ booking, onClose }) {
                   height: 36,
                   borderRadius: 9,
                   background: '#ffffff',
-                  border: `1.5px solid ${accent}`,
+                  border: '1.5px solid #1d4ed8',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -154,7 +149,6 @@ export function BookingModal({ booking, onClose }) {
               color: '#ffffff',
               borderRadius: 16,
               padding: 12,
-              marginBottom: 12,
             }}
           >
             <div
@@ -166,28 +160,24 @@ export function BookingModal({ booking, onClose }) {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <BellRing size={14} color="#fbbf24" />
+                <BellRing size={14} color="#38bdf8" />
                 <span style={{ fontSize: 11.5, fontWeight: 700 }}>
-                  Parent SMS Sent to {booking.parentPhone}
+                  Parent SMS Sent • {booking.parentPhone}
                 </span>
               </div>
               <span
                 style={{
-                  fontSize: 10,
-                  background: 'rgba(34,197,94,0.2)',
-                  color: '#4ade80',
+                  fontSize: 9.5,
+                  background: 'rgba(56,189,248,0.2)',
+                  color: '#38bdf8',
                   padding: '2px 7px',
                   borderRadius: 999,
                   fontWeight: 700,
                 }}
               >
-                LIVE TRACKING
+                LIVE
               </span>
             </div>
-            <p style={{ fontSize: 11, color: '#cbd5e1', lineHeight: 1.4, marginBottom: 10 }}>
-              “RouteMate Alert: {booking.vehicleName} ({booking.vehicleNo}) dispatched. OTP:{' '}
-              {booking.otp}. Attendant: {booking.attendant || 'Verified Staff'}.”
-            </p>
 
             <button
               type="button"
@@ -197,10 +187,10 @@ export function BookingModal({ booking, onClose }) {
                 border: 'none',
                 borderRadius: 10,
                 padding: '9px 12px',
-                background: showCamera ? '#dc2626' : '#f59e0b',
-                color: showCamera ? '#ffffff' : '#0f172a',
+                background: showCamera ? '#dc2626' : '#1d4ed8',
+                color: '#ffffff',
                 fontSize: 12,
-                fontWeight: 800,
+                fontWeight: 700,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -225,7 +215,7 @@ export function BookingModal({ booking, onClose }) {
                 <div
                   style={{
                     position: 'relative',
-                    height: 145,
+                    height: 140,
                     background:
                       'linear-gradient(160deg, #1e293b 0%, #0f172a 55%, #020617 100%)',
                     padding: 10,
@@ -259,14 +249,13 @@ export function BookingModal({ booking, onClose }) {
                     <span style={{ color: '#94a3b8', fontFamily: 'monospace' }}>{liveTime}</span>
                   </div>
 
-                  {/* Simulated Cabin / Door Visual */}
                   <div style={{ textAlign: 'center', color: '#cbd5e1' }}>
-                    <Camera size={28} color="#38bdf8" style={{ marginBottom: 4 }} />
+                    <Camera size={26} color="#38bdf8" style={{ marginBottom: 4 }} />
                     <div style={{ fontSize: 11.5, fontWeight: 700 }}>
-                      {booking.vehicleNo} • Speed 26 km/h
+                      {booking.vehicleNo} • GPS Active
                     </div>
-                    <div style={{ fontSize: 10, color: '#4ade80' }}>
-                      Seatbelts Checked • Lady Attendant Onboard
+                    <div style={{ fontSize: 10, color: '#93c5fd' }}>
+                      Seatbelts Checked • Attendant Onboard
                     </div>
                   </div>
 
@@ -298,20 +287,19 @@ export function BookingModal({ booking, onClose }) {
           </div>
         )}
 
-        {/* Driver & Vehicle Info */}
+        {/* Driver & Vehicle Info (No "Arriving in X min") */}
         <div
           style={{
             background: '#f8fafc',
             border: '1px solid #e2e8f0',
-            borderRadius: 14,
+            borderRadius: 16,
             padding: 12,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            marginBottom: 12,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
             <div
               style={{
                 width: 46,
@@ -322,6 +310,7 @@ export function BookingModal({ booking, onClose }) {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                flexShrink: 0,
               }}
             >
               <VehicleIcon
@@ -336,21 +325,14 @@ export function BookingModal({ booking, onClose }) {
               />
             </div>
             <div>
-              <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>
+              <div style={{ fontSize: 13.5, fontWeight: 800, color: '#0f172a' }}>
                 {booking.vehicleName}
               </div>
-              <div style={{ fontSize: 11.5, color: '#475569' }}>
+              <div style={{ fontSize: 11.5, color: '#475569', marginTop: 1 }}>
                 {booking.driver} • ★ {booking.rating}
               </div>
-              <div
-                style={{
-                  fontSize: 10.5,
-                  fontWeight: 700,
-                  color: accent,
-                  marginTop: 2,
-                }}
-              >
-                {booking.vehicleNo} • Arriving in {booking.etaMins} min
+              <div style={{ fontSize: 11, fontWeight: 700, color: accent, marginTop: 2 }}>
+                {booking.vehicleNo}
               </div>
             </div>
           </div>
@@ -393,69 +375,67 @@ export function BookingModal({ booking, onClose }) {
           </div>
         </div>
 
-        {/* Route & Fare Breakdown */}
+        {/* Pickup Point, Drop & Fare */}
         <div
           style={{
             border: '1px solid #e2e8f0',
-            borderRadius: 14,
-            padding: 12,
-            marginBottom: 14,
+            borderRadius: 16,
+            padding: 13,
             display: 'flex',
             flexDirection: 'column',
-            gap: 8,
+            gap: 10,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-            <MapPin size={15} color="#16a34a" style={{ marginTop: 2, flexShrink: 0 }} />
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 9 }}>
+            <MapPin size={15} color="#1d4ed8" style={{ marginTop: 2, flexShrink: 0 }} />
             <div>
-              <div style={{ fontSize: 10, fontWeight: 700, color: '#64748b' }}>PICKUP</div>
-              <div style={{ fontSize: 12, fontWeight: 600, color: '#0f172a' }}>{booking.from}</div>
+              <div style={{ fontSize: 10, fontWeight: 700, color: '#1d4ed8' }}>PICKUP POINT</div>
+              <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a', marginTop: 1 }}>
+                {booking.from}
+              </div>
             </div>
           </div>
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-            <Navigation size={15} color="#dc2626" style={{ marginTop: 2, flexShrink: 0 }} />
+
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 9 }}>
+            <Navigation size={15} color="#0f172a" style={{ marginTop: 2, flexShrink: 0 }} />
             <div>
-              <div style={{ fontSize: 10, fontWeight: 700, color: '#64748b' }}>DROP</div>
-              <div style={{ fontSize: 12, fontWeight: 600, color: '#0f172a' }}>{booking.to}</div>
+              <div style={{ fontSize: 10, fontWeight: 700, color: '#64748b' }}>DROP LOCATION</div>
+              <div style={{ fontSize: 12.5, fontWeight: 600, color: '#0f172a', marginTop: 1 }}>
+                {booking.to}
+              </div>
             </div>
           </div>
 
           <div
             style={{
               borderTop: '1px solid #f1f5f9',
-              paddingTop: 8,
-              marginTop: 2,
+              paddingTop: 10,
               display: 'grid',
-              gridTemplateColumns: 'repeat(3, 1fr)',
-              gap: 8,
+              gridTemplateColumns: '1fr 1fr',
+              gap: 10,
               textAlign: 'center',
             }}
           >
-            <div style={{ background: '#f8fafc', padding: '7px 4px', borderRadius: 10 }}>
+            <div style={{ background: '#f8fafc', padding: '8px 6px', borderRadius: 10 }}>
               <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>Distance</div>
-              <div style={{ fontSize: 13, fontWeight: 800, color: '#0f172a' }}>
+              <div style={{ fontSize: 14, fontWeight: 800, color: '#0f172a', marginTop: 1 }}>
                 {booking.distanceKm} km
               </div>
             </div>
-            <div style={{ background: '#f8fafc', padding: '7px 4px', borderRadius: 10 }}>
-              <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>Est. Time</div>
-              <div style={{ fontSize: 13, fontWeight: 800, color: '#0f172a' }}>
-                {booking.tripDuration} min
-              </div>
-            </div>
-            <div style={{ background: '#ecfdf5', padding: '7px 4px', borderRadius: 10 }}>
-              <div style={{ fontSize: 10, color: '#059669', fontWeight: 600 }}>Amount to Pay</div>
+            <div style={{ background: '#eff6ff', padding: '8px 6px', borderRadius: 10 }}>
+              <div style={{ fontSize: 10, color: '#1d4ed8', fontWeight: 700 }}>Amount to Pay</div>
               <div
                 style={{
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: 800,
-                  color: '#047857',
+                  color: '#1d4ed8',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  marginTop: 1,
                 }}
               >
-                <IndianRupee size={12} />
+                <IndianRupee size={13} />
                 {booking.amount}
               </div>
             </div>
@@ -467,22 +447,17 @@ export function BookingModal({ booking, onClose }) {
           onClick={onClose}
           style={{
             width: '100%',
-            padding: '12px',
-            borderRadius: 14,
+            padding: '12px 16px',
+            borderRadius: 12,
             border: 'none',
-            background: accent,
+            background: '#0f172a',
             color: '#ffffff',
-            fontSize: 14,
+            fontSize: 13.5,
             fontWeight: 700,
             cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 6,
           }}
         >
-          <ShieldCheck size={17} />
-          <span>Done • Track on Map</span>
+          Done
         </button>
       </div>
     </div>
