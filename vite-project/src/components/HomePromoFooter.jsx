@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star } from 'lucide-react';
+import { Star, ChevronRight, Building2 } from 'lucide-react';
 
 const POPULAR_CORRIDORS = [
   {
@@ -29,32 +29,106 @@ const POPULAR_CORRIDORS = [
 export function HomePromoFooter({ onOpenCorporateService, onViewPasses }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 4 }}>
-      {/* 1. AI-Generated Corporate Cab & Van Service Poster Banner */}
+      {/* 1. Modern Blue & White Corporate Cab & Van Service Poster Banner */}
       <button
         type="button"
         onClick={onOpenCorporateService}
         style={{
-          border: '1px solid #cbd5e1',
+          position: 'relative',
+          border: '1px solid #bfdbfe',
           padding: 0,
-          borderRadius: 18,
+          borderRadius: 20,
           overflow: 'hidden',
           cursor: 'pointer',
-          boxShadow: '0 8px 22px rgba(15, 23, 42, 0.12)',
+          boxShadow: '0 10px 26px rgba(29, 78, 216, 0.16)',
           background: '#0f172a',
           display: 'block',
           width: '100%',
+          height: 152,
+          textAlign: 'left',
         }}
       >
         <img
-          src="/corporate-cab-banner.jpg"
-          alt="Corporate Staff Cab & Van Service — Click Here"
+          src="/pass-office.jpg"
+          alt="Corporate Staff Cab & Van Service"
           style={{
+            position: 'absolute',
+            inset: 0,
             width: '100%',
-            height: 154,
+            height: '100%',
             objectFit: 'cover',
-            display: 'block',
+            opacity: 0.72,
           }}
         />
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 2,
+            height: '100%',
+            padding: '14px 16px',
+            background:
+              'linear-gradient(102deg, rgba(2,6,23,0.92) 0%, rgba(29,78,216,0.78) 56%, rgba(29,78,216,0.28) 100%)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 10,
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%' }}>
+            <div>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 4,
+                  fontSize: 9.5,
+                  fontWeight: 700,
+                  background: 'rgba(255,255,255,0.16)',
+                  backdropFilter: 'blur(6px)',
+                  color: '#dbeafe',
+                  padding: '3px 8px',
+                  borderRadius: 999,
+                  letterSpacing: 0.4,
+                }}
+              >
+                <Building2 size={10} /> FOR COMPANIES
+              </span>
+              <div
+                style={{
+                  fontSize: 16.5,
+                  fontWeight: 700,
+                  color: '#ffffff',
+                  marginTop: 7,
+                  lineHeight: 1.2,
+                }}
+              >
+                Corporate Cab & Van
+              </div>
+              <div style={{ fontSize: 11, color: '#dbeafe', marginTop: 3 }}>
+                Daily staff pickup & shift shuttles
+              </div>
+            </div>
+
+            <div>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 4,
+                  background: '#ffffff',
+                  color: '#1d4ed8',
+                  borderRadius: 999,
+                  padding: '6px 13px',
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  boxShadow: '0 4px 12px rgba(2,6,23,0.25)',
+                }}
+              >
+                Click Here <ChevronRight size={13} strokeWidth={2.5} />
+              </span>
+            </div>
+          </div>
+        </div>
       </button>
 
       {/* 2. Popular Corridors Section (Matches Reference Screenshot) */}

@@ -187,8 +187,14 @@ h1, h2, h3, h4, .font-display {
   padding-bottom: 84px;
 }
 
-.app-scroll::-webkit-scrollbar {
+.app-scroll::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 /* Opaque Shiny Water-Glass Floating Pill Bottom Navigation Bar */

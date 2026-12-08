@@ -542,20 +542,21 @@ export function HomeScreen({
           </div>
         </div>
 
-        {/* Scrollable Middle Sheet: Choose a trip (ONLY Car, Auto, Van — NO Bike!) */}
+        {/* Middle Sheet: Choose a trip (Only Vehicle List scrolls; Select Plan & CTA stay pinned) */}
         <div
           style={{
             flex: 1,
             minHeight: 0,
-            overflowY: 'auto',
-            WebkitOverflowScrolling: 'touch',
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
             background: '#ffffff',
             borderTopLeftRadius: 22,
             borderTopRightRadius: 22,
-            marginTop: -14,
+            marginTop: -10,
             position: 'relative',
             zIndex: 10,
-            padding: '10px 14px 12px',
+            padding: '10px 14px 8px',
             boxShadow: '0 -6px 20px rgba(15,23,42,0.1)',
           }}
         >
@@ -621,8 +622,20 @@ export function HomeScreen({
             </div>
           )}
 
-          {/* Vehicle Options (Auto, Car, Van ONLY — Clean, No ETA time clutter) */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 14 }}>
+          {/* Scrollable Vehicle Options (Auto, Car, Van ONLY — Scrolls independently) */}
+          <div
+            className="no-scrollbar"
+            style={{
+              flex: 1,
+              minHeight: 0,
+              overflowY: 'auto',
+              WebkitOverflowScrolling: 'touch',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 8,
+              paddingBottom: 8,
+            }}
+          >
             {vehicles.map((v) => {
               const isSelected = v.id === selectedVehicle?.id;
               const fare = Math.round(v.baseFare + distanceKm * v.perKm);
@@ -662,21 +675,21 @@ export function HomeScreen({
                     </div>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <span style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+                        <span style={{ fontSize: 13.5, fontWeight: 600, color: '#0f172a' }}>
                           {v.name}
                         </span>
-                        <span style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>
+                        <span style={{ fontSize: 11, color: '#64748b', fontWeight: 500 }}>
                           • {v.seats} seats
                         </span>
                       </div>
-                      <div style={{ fontSize: 11, color: '#475569', marginTop: 2 }}>
+                      <div style={{ fontSize: 11, color: '#475569', fontWeight: 400, marginTop: 2 }}>
                         {v.subtitle}
                       </div>
                     </div>
                   </div>
 
                   <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                    <div style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>₹{fare}</div>
+                    <div style={{ fontSize: 14, fontWeight: 600, color: '#0f172a' }}>₹{fare}</div>
                     {v.strikePriceAdd > 0 && (
                       <div
                         style={{
@@ -694,8 +707,8 @@ export function HomeScreen({
             })}
           </div>
 
-          {/* Subscription Plan Selector (Modern Frosted Glass Style) */}
-          <div style={{ marginBottom: 14 }}>
+          {/* Pinned Subscription Plan Selector (Always visible without scrolling) */}
+          <div style={{ flexShrink: 0, paddingTop: 8, borderTop: '1px solid #f1f5f9' }}>
             <div
               style={{
                 display: 'flex',
@@ -704,13 +717,13 @@ export function HomeScreen({
                 marginBottom: 8,
               }}
             >
-              <span style={{ fontSize: 13, fontWeight: 800, color: '#0f172a' }}>
+              <span style={{ fontSize: 12.5, fontWeight: 600, color: '#0f172a' }}>
                 Select Plan
               </span>
               <span
                 style={{
                   fontSize: 10.5,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: '#475569',
                   background: '#f1f5f9',
                   padding: '2px 8px',
@@ -761,7 +774,7 @@ export function HomeScreen({
                     <div
                       style={{
                         fontSize: 10.5,
-                        fontWeight: active ? 800 : 600,
+                        fontWeight: active ? 600 : 500,
                         color: active ? '#0f172a' : '#475569',
                       }}
                     >
@@ -769,8 +782,8 @@ export function HomeScreen({
                     </div>
                     <div
                       style={{
-                        fontSize: 13,
-                        fontWeight: 800,
+                        fontSize: 12.5,
+                        fontWeight: 600,
                         color: '#0f172a',
                         marginTop: 2,
                       }}
@@ -781,7 +794,7 @@ export function HomeScreen({
                       <div
                         style={{
                           fontSize: 8.5,
-                          fontWeight: 700,
+                          fontWeight: 600,
                           color: active ? '#1d4ed8' : '#64748b',
                           marginTop: 2,
                         }}

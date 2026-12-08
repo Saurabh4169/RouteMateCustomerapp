@@ -66,11 +66,14 @@ export function AccountScreen({
 
   return (
     <div style={{ background: '#f8fafc', minHeight: '100%' }}>
-      {/* White Top Bar matching Reference Image */}
+      {/* Fixed Sticky White Top Bar matching Reference Image */}
       <div
         style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 20,
           background: '#ffffff',
-          padding: '12px 16px',
+          padding: '14px 16px 12px',
           borderBottom: '1px solid #e2e8f0',
           display: 'flex',
           alignItems: 'center',
