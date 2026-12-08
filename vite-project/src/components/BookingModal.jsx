@@ -450,7 +450,7 @@ export function BookingModal({ booking, onClose }) {
             padding: '12px 16px',
             borderRadius: 12,
             border: 'none',
-            background: '#0f172a',
+            background: '#1d4ed8',
             color: '#ffffff',
             fontSize: 13.5,
             fontWeight: 700,

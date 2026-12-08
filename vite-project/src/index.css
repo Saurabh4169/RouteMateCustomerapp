@@ -183,7 +183,7 @@ h1, h2, h3, h4, .font-display {
   overscroll-behavior-y: contain;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  background: var(--slate-50);
+  background: #ffffff;
   padding-bottom: 84px;
 }
 

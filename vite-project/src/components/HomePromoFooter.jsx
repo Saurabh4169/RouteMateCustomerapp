@@ -171,7 +171,7 @@ export function HomePromoFooter({ onOpenCorporateService, onViewPasses }) {
                       color: '#ffffff',
                     }}
                   >
-                    <Star size={12} fill="#facc15" color="#facc15" />
+                    <Star size={12} fill="#60a5fa" color="#60a5fa" />
                     <span>{cor.rating}</span>
                   </div>
                 </div>

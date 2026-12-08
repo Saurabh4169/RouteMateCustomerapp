@@ -238,8 +238,8 @@ export function PassesScreen({
                     style={{
                       fontSize: 10,
                       fontWeight: 800,
-                      background: '#facc15',
-                      color: '#0f172a',
+                      background: '#ffffff',
+                      color: '#1d4ed8',
                       padding: '3px 9px',
                       borderRadius: 999,
                     }}
@@ -316,8 +316,8 @@ export function PassesScreen({
               <span
                 style={{
                   display: 'inline-block',
-                  background: '#facc15',
-                  color: '#0f172a',
+                  background: '#ffffff',
+                  color: '#1d4ed8',
                   fontSize: 10,
                   fontWeight: 800,
                   padding: '3px 9px',
@@ -325,7 +325,7 @@ export function PassesScreen({
                   marginBottom: 8,
                 }}
               >
-                👑 ROUTEMATE PASS
+                ROUTEMATE PASS
               </span>
 
               <h2 style={{ fontSize: 18, fontWeight: 800, lineHeight: 1.2, marginBottom: 6 }}>
@@ -348,7 +348,7 @@ export function PassesScreen({
                     gap: 4,
                   }}
                 >
-                  <ShieldCheck size={13} color="#facc15" /> Verified AC Fleet
+                  <ShieldCheck size={13} color="#93c5fd" /> Verified AC Fleet
                 </span>
                 <button
                   type="button"
@@ -679,8 +679,8 @@ export function PassesScreen({
                             style={{
                               fontSize: 9.5,
                               fontWeight: 800,
-                              background: plan.featured ? '#facc15' : '#1d4ed8',
-                              color: plan.featured ? '#0f172a' : '#ffffff',
+                              background: plan.featured ? '#ffffff' : '#1d4ed8',
+                              color: plan.featured ? '#1d4ed8' : '#ffffff',
                               padding: '3px 8px',
                               borderRadius: 999,
                             }}
@@ -719,7 +719,7 @@ export function PassesScreen({
                           style={{
                             fontSize: 18,
                             fontWeight: 800,
-                            color: plan.featured ? '#facc15' : '#1d4ed8',
+                            color: plan.featured ? '#ffffff' : '#1d4ed8',
                           }}
                         >
                           ₹{plan.price}

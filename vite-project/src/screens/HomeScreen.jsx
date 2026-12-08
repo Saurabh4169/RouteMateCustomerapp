@@ -450,9 +450,17 @@ export function HomeScreen({
   // ==========================================================
   if (step === 'choose') {
     return (
-      <div style={{ background: '#ffffff', minHeight: '100%', display: 'flex', flexDirection: 'column' }}>
+      <div
+        style={{
+          background: '#ffffff',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+        }}
+      >
         {/* Top Interactive Map */}
-        <div style={{ position: 'relative' }}>
+        <div style={{ position: 'relative', flexShrink: 0 }}>
           <LiveMap
             currentLocation={currentLocation}
             destination={destination}
@@ -464,7 +472,7 @@ export function HomeScreen({
             etaMins={etaMins}
             isLocating={isLocating}
             onFetchLiveLocation={onFetchLiveLocation}
-            height={215}
+            height={195}
           />
 
           {/* Floating Back Button + Route Pill */}
@@ -534,17 +542,20 @@ export function HomeScreen({
           </div>
         </div>
 
-        {/* Bottom Sheet: Choose a trip (ONLY Car, Auto, Van — NO Bike!) */}
+        {/* Scrollable Middle Sheet: Choose a trip (ONLY Car, Auto, Van — NO Bike!) */}
         <div
           style={{
             flex: 1,
+            minHeight: 0,
+            overflowY: 'auto',
+            WebkitOverflowScrolling: 'touch',
             background: '#ffffff',
             borderTopLeftRadius: 22,
             borderTopRightRadius: 22,
             marginTop: -14,
             position: 'relative',
             zIndex: 10,
-            padding: '10px 14px 18px',
+            padding: '10px 14px 12px',
             boxShadow: '0 -6px 20px rgba(15,23,42,0.1)',
           }}
         >
@@ -787,8 +798,18 @@ export function HomeScreen({
               })}
             </div>
           </div>
+        </div>
 
-          {/* Payment Row + Primary CTA */}
+        {/* Fixed Bottom Action Bar (Never scrolls) */}
+        <div
+          style={{
+            flexShrink: 0,
+            zIndex: 25,
+            background: '#ffffff',
+            borderTop: '1px solid #e2e8f0',
+            padding: '8px 14px 10px',
+          }}
+        >
           <div
             onClick={() =>
               setPaymentMethod((m) => (m === 'UPI / Cash' ? 'RouteMate Wallet' : 'UPI / Cash'))
@@ -797,8 +818,7 @@ export function HomeScreen({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '8px 4px',
-              marginBottom: 10,
+              padding: '2px 4px 8px',
               cursor: 'pointer',
             }}
           >
@@ -811,16 +831,16 @@ export function HomeScreen({
             <ChevronRight size={16} color="#64748b" />
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <button
               type="button"
               onClick={() => setStep('confirm_spot')}
               style={{
                 flex: 1,
-                height: 50,
+                height: 48,
                 border: 'none',
                 borderRadius: 12,
-                background: '#0f172a',
+                background: '#1d4ed8',
                 color: '#ffffff',
                 fontSize: 15,
                 fontWeight: 700,
@@ -838,8 +858,8 @@ export function HomeScreen({
               onClick={() => setStep('plan')}
               title="Schedule for later"
               style={{
-                width: 50,
-                height: 50,
+                width: 48,
+                height: 48,
                 border: '1px solid #e2e8f0',
                 borderRadius: 12,
                 background: '#f1f5f9',
@@ -926,7 +946,7 @@ export function HomeScreen({
               border: 'none',
               borderRadius: 14,
               padding: '14px',
-              background: '#0f172a',
+              background: '#1d4ed8',
               color: '#ffffff',
               fontSize: 14.5,
               fontWeight: 800,
@@ -949,11 +969,15 @@ export function HomeScreen({
       <div
         style={{
           position: 'relative',
+          minHeight: 252,
           padding: '14px 16px 34px',
           backgroundImage: `linear-gradient(180deg, rgba(2,6,23,0.82) 0%, rgba(15,23,42,0.45) 55%, rgba(2,6,23,0.55) 100%), url('/home-hero-bg.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           color: '#ffffff',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
         }}
       >
         {/* Top Row: RouteMate Brand (Left) + Current location pill (Right) */}
@@ -962,14 +986,14 @@ export function HomeScreen({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            marginBottom: 16,
+            marginBottom: 18,
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-            <Send size={18} color="#38bdf8" strokeWidth={2.3} />
-            <span style={{ fontSize: 17, fontWeight: 800, letterSpacing: -0.3 }}>
+            <Send size={17} color="#38bdf8" strokeWidth={2.3} />
+            <span style={{ fontSize: 16, fontWeight: 800, letterSpacing: -0.3 }}>
               <span style={{ color: '#ffffff' }}>Route</span>
-              <span style={{ color: '#fbbf24' }}>Mate</span>
+              <span style={{ color: '#60a5fa' }}>Mate</span>
             </span>
           </div>
 
@@ -981,12 +1005,12 @@ export function HomeScreen({
               background: 'rgba(15,23,42,0.58)',
               backdropFilter: 'blur(8px)',
               borderRadius: 999,
-              padding: '6px 12px',
+              padding: '5px 11px',
               display: 'flex',
               alignItems: 'center',
               gap: 5,
               color: '#ffffff',
-              fontSize: 11.5,
+              fontSize: 11,
               fontWeight: 700,
               cursor: 'pointer',
             }}
@@ -997,39 +1021,38 @@ export function HomeScreen({
           </button>
         </div>
 
-        {/* Big Editorial Headline */}
-        <h1
-          style={{
-            fontFamily: 'Georgia, Cambria, "Times New Roman", serif',
-            fontSize: 31,
-            fontWeight: 700,
-            lineHeight: 1.08,
-            letterSpacing: -0.6,
-            marginBottom: 10,
-            textShadow: '0 2px 14px rgba(0,0,0,0.4)',
-          }}
-        >
-          Commute <span style={{ color: '#fbbf24' }}>beyond</span>
-          <br />
-          the <span style={{ color: '#38bdf8' }}>traffic.</span>
-        </h1>
+        <div>
+          {/* Main Core Business Headline */}
+          <h1
+            style={{
+              fontFamily: 'Georgia, Cambria, "Times New Roman", serif',
+              fontSize: 20,
+              fontWeight: 700,
+              lineHeight: 1.2,
+              letterSpacing: -0.3,
+              marginBottom: 5,
+              textShadow: '0 2px 10px rgba(0,0,0,0.45)',
+            }}
+          >
+            Lowest Price.
+            <br />
+            <span style={{ color: '#60a5fa' }}>Premium Service.</span>
+          </h1>
 
-        <p
-          style={{
-            fontSize: 12.5,
-            color: '#f1f5f9',
-            fontWeight: 500,
-            lineHeight: 1.4,
-            marginBottom: 20,
-            textShadow: '0 1px 6px rgba(0,0,0,0.4)',
-          }}
-        >
-          <span style={{ color: '#fbbf24', fontWeight: 700 }}>Daily vans</span> &{' '}
-          <span style={{ color: '#38bdf8', fontWeight: 700 }}>verified seats</span> across Noida
-          corridors.
-        </p>
+          <p
+            style={{
+              fontSize: 11,
+              color: '#e2e8f0',
+              fontWeight: 500,
+              lineHeight: 1.35,
+              marginBottom: 18,
+              textShadow: '0 1px 6px rgba(0,0,0,0.4)',
+            }}
+          >
+            Daily office cabs, school vans & verified drivers.
+          </p>
 
-        {/* Search Pill INSIDE Hero (just above white sheet) */}
+          {/* Search Pill INSIDE Hero (just above white sheet) */}
         <div
           onClick={() => setStep('plan')}
           style={{
@@ -1084,6 +1107,7 @@ export function HomeScreen({
               <ArrowRight size={18} strokeWidth={2.5} />
             </div>
           </div>
+        </div>
         </div>
       </div>
 

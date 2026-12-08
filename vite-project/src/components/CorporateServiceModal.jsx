@@ -1,60 +1,48 @@
 import React, { useState } from 'react';
-import { X, Building2, CheckCircle2, ShieldCheck, Users, CarFront, Sparkles } from 'lucide-react';
+import { X, Building2, CheckCircle2, ShieldCheck, Send } from 'lucide-react';
 
-const CORPORATE_PLANS = [
-  {
-    id: 'corp-sedan',
-    title: 'Corporate Sedan Fleet',
-    subtitle: '4-Seater AC Cabs • Shift Pickup & Drop',
-    price: '₹18,500',
-    unit: '/cab /month',
-    perEmployee: '₹85/trip approx',
-    emoji: '🚗',
-    features: ['GPS Live Tracking', 'Verified Uniformed Driver', 'Monthly GST Invoice'],
-  },
-  {
-    id: 'corp-van',
-    title: 'Executive AC Van Shuttle',
-    subtitle: '10-Seater AC Van • Ideal for IT Teams',
-    price: '₹36,000',
-    unit: '/van /month',
-    perEmployee: '₹55/trip approx',
-    emoji: '🚐',
-    popular: true,
-    features: ['500m Hub or Doorstep', 'Automated Shift Roster', 'Dedicated Support'],
-  },
-  {
-    id: 'corp-dedicated',
-    title: '24x7 Dedicated Shift Fleet',
-    subtitle: 'Mixed Cabs + Vans • Day & Night Shifts',
-    price: '₹49,900',
-    unit: '/pack /month',
-    perEmployee: 'Custom SLA',
-    emoji: '🏢',
-    features: ['Admin Live Dashboard', 'SOS & Female Safety Escort', 'Priority Replacement'],
-  },
-];
+const FLEET_TYPES = ['Sedan Cabs', 'AC Vans', 'Cabs + Vans'];
 
 export function CorporateServiceModal({ isOpen, onClose }) {
-  const [selectedPlanId, setSelectedPlanId] = useState('corp-van');
   const [companyName, setCompanyName] = useState('');
-  const [staffSize, setStaffSize] = useState('25–100');
+  const [contactName, setContactName] = useState('');
   const [contactPhone, setContactPhone] = useState('');
-  const [confirmedId, setConfirmedId] = useState(null);
+  const [workEmail, setWorkEmail] = useState('');
+  const [officeLocation, setOfficeLocation] = useState('');
+  const [staffSize, setStaffSize] = useState('25–100');
+  const [fleetType, setFleetType] = useState('Cabs + Vans');
+  const [notes, setNotes] = useState('');
+  const [submittedRef, setSubmittedRef] = useState(null);
 
   if (!isOpen) return null;
 
-  const selectedPlan =
-    CORPORATE_PLANS.find((p) => p.id === selectedPlanId) || CORPORATE_PLANS[1];
-
-  const handleConfirm = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setConfirmedId(`CORP-${Math.floor(10000 + Math.random() * 89999)}`);
+    setSubmittedRef(`CORP-${Math.floor(10000 + Math.random() * 89999)}`);
   };
 
-  const handleResetAndClose = () => {
-    setConfirmedId(null);
+  const handleClose = () => {
+    setSubmittedRef(null);
     onClose();
+  };
+
+  const inputStyle = {
+    width: '100%',
+    border: '1px solid #cbd5e1',
+    borderRadius: 12,
+    padding: '10px 12px',
+    fontSize: 12.5,
+    color: '#0f172a',
+    background: '#f8fafc',
+    outline: 'none',
+  };
+
+  const labelStyle = {
+    display: 'block',
+    fontSize: 11,
+    fontWeight: 700,
+    color: '#334155',
+    marginBottom: 4,
   };
 
   return (
@@ -63,7 +51,7 @@ export function CorporateServiceModal({ isOpen, onClose }) {
         position: 'absolute',
         inset: 0,
         zIndex: 110,
-        background: 'rgba(15, 23, 42, 0.6)',
+        background: 'rgba(2, 6, 23, 0.62)',
         backdropFilter: 'blur(4px)',
         display: 'flex',
         flexDirection: 'column',
@@ -87,36 +75,36 @@ export function CorporateServiceModal({ isOpen, onClose }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            marginBottom: 14,
+            marginBottom: 16,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div
               style={{
-                width: 36,
-                height: 36,
-                borderRadius: 11,
+                width: 38,
+                height: 38,
+                borderRadius: 12,
                 background: '#eff6ff',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              <Building2 size={18} color="#1d4ed8" />
+              <Building2 size={19} color="#1d4ed8" />
             </div>
             <div>
               <h2 style={{ fontSize: 16, fontWeight: 800, color: '#0f172a' }}>
-                Corporate Cab & Van Service
+                Corporate Cab & Van Inquiry
               </h2>
               <p style={{ fontSize: 11, color: '#64748b' }}>
-                Daily staff commute packages & pricing
+                Share your requirements • We’ll contact you shortly
               </p>
             </div>
           </div>
 
           <button
             type="button"
-            onClick={handleResetAndClose}
+            onClick={handleClose}
             style={{
               width: 32,
               height: 32,
@@ -133,15 +121,28 @@ export function CorporateServiceModal({ isOpen, onClose }) {
           </button>
         </div>
 
-        {confirmedId ? (
-          <div style={{ textAlign: 'center', padding: '14px 6px' }}>
-            <CheckCircle2 size={44} color="#16a34a" style={{ marginBottom: 10 }} />
-            <h3 style={{ fontSize: 17, fontWeight: 800, color: '#0f172a' }}>
-              Corporate Service Booked!
+        {submittedRef ? (
+          <div style={{ textAlign: 'center', padding: '16px 6px' }}>
+            <div
+              style={{
+                width: 56,
+                height: 56,
+                borderRadius: '50%',
+                background: '#eff6ff',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto 12px',
+              }}
+            >
+              <CheckCircle2 size={32} color="#1d4ed8" />
+            </div>
+            <h3 style={{ fontSize: 18, fontWeight: 800, color: '#0f172a' }}>
+              Request Submitted!
             </h3>
-            <p style={{ fontSize: 12, color: '#475569', marginTop: 4, marginBottom: 14 }}>
-              Ref ID: <strong>{confirmedId}</strong> • Our fleet manager will activate your
-              employee roster within 2 hours.
+            <p style={{ fontSize: 12.5, color: '#475569', marginTop: 6, lineHeight: 1.5 }}>
+              Thank you! Humari corporate fleet team aapki details review karke{' '}
+              <strong>aapse jaldi contact karegi</strong>.
             </p>
 
             <div
@@ -149,39 +150,43 @@ export function CorporateServiceModal({ isOpen, onClose }) {
                 background: '#f8fafc',
                 border: '1px solid #e2e8f0',
                 borderRadius: 14,
-                padding: 12,
+                padding: 13,
                 textAlign: 'left',
+                marginTop: 14,
                 marginBottom: 16,
                 fontSize: 12,
+                color: '#334155',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 5,
               }}
             >
               <div>
-                <strong>Company:</strong> {companyName || 'Corporate Partner'}
+                <strong>Reference ID:</strong> {submittedRef}
               </div>
               <div>
-                <strong>Package:</strong> {selectedPlan.title} ({selectedPlan.price}
-                {selectedPlan.unit})
+                <strong>Company:</strong> {companyName}
               </div>
               <div>
-                <strong>Staff Size:</strong> {staffSize} employees
+                <strong>Fleet Needed:</strong> {fleetType} ({staffSize} staff)
+              </div>
+              <div>
+                <strong>Callback On:</strong> {contactPhone}
               </div>
             </div>
 
             <button
               type="button"
-              onClick={handleResetAndClose}
+              onClick={handleClose}
               style={{
                 width: '100%',
                 border: 'none',
-                borderRadius: 14,
+                borderRadius: 12,
                 padding: '13px',
                 background: '#0f172a',
                 color: '#ffffff',
-                fontSize: 13.5,
-                fontWeight: 800,
+                fontSize: 14,
+                fontWeight: 700,
                 cursor: 'pointer',
               }}
             >
@@ -189,147 +194,120 @@ export function CorporateServiceModal({ isOpen, onClose }) {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleConfirm} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {/* Package Cards with Pricing */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {CORPORATE_PLANS.map((plan) => {
-                const active = plan.id === selectedPlanId;
-                return (
-                  <button
-                    key={plan.id}
-                    type="button"
-                    onClick={() => setSelectedPlanId(plan.id)}
-                    style={{
-                      position: 'relative',
-                      border: active ? '2px solid #0f172a' : '1px solid #e2e8f0',
-                      background: active ? '#f8fafc' : '#ffffff',
-                      borderRadius: 15,
-                      padding: '11px 12px',
-                      textAlign: 'left',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {plan.popular && (
-                      <span
-                        style={{
-                          position: 'absolute',
-                          top: -8,
-                          right: 12,
-                          background: '#1d4ed8',
-                          color: '#ffffff',
-                          fontSize: 9,
-                          fontWeight: 800,
-                          padding: '2px 7px',
-                          borderRadius: 999,
-                        }}
-                      >
-                        MOST POPULAR
-                      </span>
-                    )}
-
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                        <span style={{ fontSize: 24 }}>{plan.emoji}</span>
-                        <div>
-                          <div style={{ fontSize: 13, fontWeight: 800, color: '#0f172a' }}>
-                            {plan.title}
-                          </div>
-                          <div style={{ fontSize: 10.5, color: '#64748b' }}>{plan.subtitle}</div>
-                        </div>
-                      </div>
-
-                      <div style={{ textAlign: 'right' }}>
-                        <div style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
-                          {plan.price}
-                        </div>
-                        <div style={{ fontSize: 9.5, color: '#64748b' }}>{plan.unit}</div>
-                      </div>
-                    </div>
-
-                    <div
-                      style={{
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        gap: 6,
-                        marginTop: 8,
-                      }}
-                    >
-                      {plan.features.map((f) => (
-                        <span
-                          key={f}
-                          style={{
-                            fontSize: 9.5,
-                            fontWeight: 600,
-                            background: '#eff6ff',
-                            color: '#1e40af',
-                            padding: '2px 7px',
-                            borderRadius: 6,
-                          }}
-                        >
-                          ✓ {f}
-                        </span>
-                      ))}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Quick Company Details */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
+            <div>
+              <label style={labelStyle}>Company / Office Name *</label>
               <input
                 type="text"
                 required
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                placeholder="Company / Office Name (e.g. UXDLAB Software)"
-                style={{
-                  border: '1px solid #cbd5e1',
-                  borderRadius: 12,
-                  padding: '10px 12px',
-                  fontSize: 12.5,
-                  outline: 'none',
-                }}
+                placeholder="e.g. UXDLAB Software Pvt. Ltd."
+                style={inputStyle}
               />
+            </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 9 }}>
+              <div>
+                <label style={labelStyle}>Contact Person *</label>
+                <input
+                  type="text"
+                  required
+                  value={contactName}
+                  onChange={(e) => setContactName(e.target.value)}
+                  placeholder="HR / Admin Name"
+                  style={inputStyle}
+                />
+              </div>
+              <div>
+                <label style={labelStyle}>Phone Number *</label>
                 <input
                   type="tel"
                   required
                   value={contactPhone}
                   onChange={(e) => setContactPhone(e.target.value)}
-                  placeholder="HR / Admin Phone"
-                  style={{
-                    border: '1px solid #cbd5e1',
-                    borderRadius: 12,
-                    padding: '10px 12px',
-                    fontSize: 12.5,
-                    outline: 'none',
-                  }}
+                  placeholder="+91 98XXX XXXXX"
+                  style={inputStyle}
                 />
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 9 }}>
+              <div>
+                <label style={labelStyle}>Work Email</label>
+                <input
+                  type="email"
+                  value={workEmail}
+                  onChange={(e) => setWorkEmail(e.target.value)}
+                  placeholder="hr@company.com"
+                  style={inputStyle}
+                />
+              </div>
+              <div>
+                <label style={labelStyle}>Total Staff</label>
                 <select
                   value={staffSize}
                   onChange={(e) => setStaffSize(e.target.value)}
-                  style={{
-                    border: '1px solid #cbd5e1',
-                    borderRadius: 12,
-                    padding: '10px 10px',
-                    fontSize: 12.5,
-                    background: '#ffffff',
-                    outline: 'none',
-                  }}
+                  style={inputStyle}
                 >
                   <option value="10–25">10–25 Staff</option>
                   <option value="25–100">25–100 Staff</option>
-                  <option value="100+">100+ Staff</option>
+                  <option value="100–500">100–500 Staff</option>
+                  <option value="500+">500+ Staff</option>
                 </select>
               </div>
+            </div>
+
+            <div>
+              <label style={labelStyle}>Office Location / Sector *</label>
+              <input
+                type="text"
+                required
+                value={officeLocation}
+                onChange={(e) => setOfficeLocation(e.target.value)}
+                placeholder="e.g. Sector 62, Noida"
+                style={inputStyle}
+              />
+            </div>
+
+            {/* Fleet Type Selector */}
+            <div>
+              <label style={labelStyle}>Fleet Type Required</label>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 7 }}>
+                {FLEET_TYPES.map((type) => {
+                  const active = fleetType === type;
+                  return (
+                    <button
+                      key={type}
+                      type="button"
+                      onClick={() => setFleetType(type)}
+                      style={{
+                        border: active ? '1.5px solid #1d4ed8' : '1px solid #cbd5e1',
+                        background: active ? '#eff6ff' : '#ffffff',
+                        color: active ? '#1d4ed8' : '#475569',
+                        borderRadius: 10,
+                        padding: '8px 4px',
+                        fontSize: 11,
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {type}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <label style={labelStyle}>Shift Timings / Notes (Optional)</label>
+              <textarea
+                rows={2}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="e.g. Morning 9 AM & Evening 6:30 PM shifts"
+                style={{ ...inputStyle, resize: 'none', fontFamily: 'inherit' }}
+              />
             </div>
 
             <div
@@ -341,8 +319,8 @@ export function CorporateServiceModal({ isOpen, onClose }) {
                 color: '#475569',
               }}
             >
-              <ShieldCheck size={14} color="#16a34a" />
-              <span>Includes GST invoice, live GPS roster & 24x7 fleet replacement</span>
+              <ShieldCheck size={14} color="#1d4ed8" />
+              <span>Dedicated fleet manager will reach out with custom pricing</span>
             </div>
 
             <button
@@ -350,23 +328,22 @@ export function CorporateServiceModal({ isOpen, onClose }) {
               style={{
                 width: '100%',
                 border: 'none',
-                borderRadius: 14,
+                borderRadius: 12,
                 padding: '13px 16px',
-                background: '#0f172a',
+                background: '#1d4ed8',
                 color: '#ffffff',
-                fontSize: 13.5,
-                fontWeight: 800,
+                fontSize: 14,
+                fontWeight: 700,
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'space-between',
+                justifyContent: 'center',
+                gap: 8,
+                marginTop: 2,
               }}
             >
-              <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Sparkles size={15} color="#fbbf24" />
-                Book {selectedPlan.title}
-              </span>
-              <span>{selectedPlan.price}/mo →</span>
+              <Send size={15} />
+              <span>Submit Request</span>
             </button>
           </form>
         )}
