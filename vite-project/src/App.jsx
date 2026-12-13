@@ -21,7 +21,8 @@ export function App() {
   const [destination, setDestination] = useState(DESTINATION_SUGGESTIONS[0]);
   const [parentAlertsEnabled, setParentAlertsEnabled] = useState(true);
   const [parentPhone] = useState('+91 98104 54321');
-  const [walletBalance] = useState(450);
+  const [walletBalance, setWalletBalance] = useState(450);
+  const [appTheme, setAppTheme] = useState('navy');
   const [passes, setPasses] = useState(INITIAL_PASSES);
   const [bookings, setBookings] = useState(INITIAL_BOOKINGS);
   const [activeBookingModal, setActiveBookingModal] = useState(null);
@@ -207,12 +208,22 @@ export function App() {
       {activeTab === 'account' && (
         <AccountScreen
           walletBalance={walletBalance}
-          passesCount={passes.length}
-          bookingsCount={bookings.length}
+          onAddWalletBalance={(amount) => {
+            setWalletBalance((prev) => prev + amount);
+          }}
+          passes={passes}
+          bookings={bookings}
           parentAlertsEnabled={parentAlertsEnabled}
           onToggleParentAlerts={() => setParentAlertsEnabled((p) => !p)}
           parentPhone={parentPhone}
           onNavigateTab={setActiveTab}
+          onQuickBookMode={(mode) => {
+            handleChangeServiceMode(mode);
+            setActiveTab('home');
+          }}
+          onShowToast={showToast}
+          appTheme={appTheme}
+          onChangeTheme={setAppTheme}
         />
       )}
 
